@@ -21,7 +21,6 @@ struct Student
 void Create(Student* p, const int N);
 void Print(const Student* p, const int N);
 
-int GetThirdGrade(const Student& s);
 bool IsExcellent(const Student& s);
 void PrintExcellentStudents(const Student* p, const int N);
 

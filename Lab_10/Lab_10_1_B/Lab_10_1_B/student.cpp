@@ -104,19 +104,10 @@ void Print(const Student* p, const int N)
     std::cout << std::endl;
 }
 
-int GetThirdGrade(const Student& s)
-{
-    switch (s.spec)
-    {
-    case KN:  return s.prog;
-    case INF: return s.chysMet;
-    default:  return s.pedag;
-    }
-}
-
 bool IsExcellent(const Student& s)
 {
-    return s.fiz == 5 && s.mat == 5 && GetThirdGrade(s) == 5;
+    // Усі поля union (prog, chysMet, pedag) типу int лежать в одній комірці пам'яті
+    return s.fiz == 5 && s.mat == 5 && s.prog == 5;
 }
 
 void PrintExcellentStudents(const Student* p, const int N)
@@ -138,7 +129,7 @@ void PrintExcellentStudents(const Student* p, const int N)
 
 double CalcAverage(const Student& s)
 {
-    return (s.fiz + s.mat + GetThirdGrade(s)) / 3.0;
+    return (s.fiz + s.mat + s.prog) / 3.0;
 }
 
 double CalcPercentAvgAbove(const Student* p, const int N, const double threshold)
